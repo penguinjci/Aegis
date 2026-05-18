@@ -1,0 +1,74 @@
+# ═══════════════════════════════════════════════════════
+#  Aegis Configuration — Example
+#  Copy this file and adjust for your deployment.
+# ═══════════════════════════════════════════════════════
+
+system:
+  name: "aegis-prod-01"
+  mode: "live"                  # "paper" (testnet) or "live" (mainnet)
+  log_level: "INFO"             # DEBUG | INFO | WARNING | ERROR
+
+exchange:
+  platform: "binance_futures"
+  testnet: false                # true = testnet.binancefuture.com
+  recv_window: 5000
+  timeout_ms: 30000
+  ws_ping_interval: 20
+  ws_reconnect_max_retries: 10
+  ws_reconnect_base_delay: 1.0
+
+execution:
+  max_retry: 3
+  retry_base_delay: 0.5
+  order_timeout_seconds: 10
+  timestamp_sync_interval: 300
+  entry_confirm_max_retries: 8
+  entry_confirm_interval: 2.0
+  throttle_seconds: 60
+
+risk:
+  daily_loss_limit_pct: 5.0           # Circuit breaker trips at 5% daily loss
+  max_position_pct: 20.0              # Single position max 20% of equity
+  max_total_exposure_pct: 60.0        # Total exposure max 60% of equity
+  consecutive_loss_limit: 5           # Lock after 5 consecutive losses
+  circuit_breaker_cooldown_seconds: 3600  # 1-hour cooldown
+  kill_switch_loss_pct: 10.0          # Emergency flatten at 10% drawdown
+  stop_avalanche_protective_max: 2    # Max concurrent protective stops
+  stop_avalanche_conditional_max: 6   # Max concurrent conditional orders
+
+guardian:
+  scan_interval_seconds: 30
+  orphan_order_timeout_seconds: 120
+  state_snapshot_interval_seconds: 60
+  phantom_readopt_cooldown_seconds: 120
+  auto_recovery:
+    enabled: true
+    max_attempts: 3
+    attempt_interval_seconds: 10
+    escalate_to_ops: true
+    allowed_actions:
+      - orphan_cleanup
+      - state_refresh
+      - ws_reconnect_escalation
+      - position_reconciliation
+
+notify:
+  telegram:
+    enabled: true
+    log_level: "WARNING"
+    rate_limit_per_minute: 30
+    channels:
+      system: true
+      risk: true
+      execution: true
+      heartbeat: true
+
+ops:
+  authorized_chat_ids: []             # Telegram user IDs allowed to send commands
+  control_commands_require_confirm: true
+  unlock_max_duration_seconds: 1800
+  audit_all_commands: true
+
+storage:
+  db_path: "/app/state/aegis.db"
+  wal_mode: true

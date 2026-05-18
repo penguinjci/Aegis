@@ -1,0 +1,115 @@
+# ═══════════════════════════════════════════════════════
+#  Aegis .gitignore — strict, paranoid
+#  No secrets, no runtime artifacts, no databases.
+# ═══════════════════════════════════════════════════════
+
+# ── Secrets & Credentials ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*secret*
+*credential*
+*token*
+
+# ── API Keys (catch-all patterns) ──
+*apikey*
+*api_key*
+*api-key*
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+*.whl
+
+# ── Virtual environments ──
+.venv/
+venv/
+env/
+.conda/
+
+# ── Database & State ──
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/
+state/
+
+# ── Logs ──
+logs/
+*.log
+*.log.*
+
+# ── Docker artifacts ──
+*.tar.gz
+*.tar
+aegis-latest.*
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ── OS ──
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Test & Cache ──
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+.tox/
+
+# ── Claude / AI tools ──
+.claude/
+
+# ── Backup files ──
+*.bak
+*.backup
+*.orig
+*.tmp
+
+# ── Incident reports (may contain sensitive data) ──
+logs/incidents/
+
+# ── Chinese documentation (not for public repo) ──
+本地安装步骤.md
+Aegis 云端部署安装手册.md
+
+# ── Legacy source (not for public repo) ──
+binance_scanner_final.py
+
+# ── Source code (docs-only public repo) ──
+src/
+tests/
+demo/
+config/
+
+# Local setup scripts
+scripts/setup-public-repo.sh
+
+# Original screenshots folder (duplicated to screenshots/)
+telegram screensnap/

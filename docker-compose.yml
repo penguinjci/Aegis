@@ -1,0 +1,30 @@
+services:
+  aegis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aegis
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./config/config.yaml:/app/config/config.yaml:ro
+      - ./data/state:/app/state
+      - ./data/logs:/app/logs
+    environment:
+      - TZ=${TZ:-UTC}
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
